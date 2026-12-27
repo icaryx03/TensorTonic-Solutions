@@ -4,9 +4,11 @@ def create_tensor(method: str, shape: list, value: float = 0.0) -> torch.Tensor:
     """
     Returns a float32 tensor with the requested shape.
     """
+    tensors = None
     if method=="zeros":
-        return torch.zeros(shape)
+        tensors= torch.zeros(shape)
     elif method=="ones":
-        return torch.ones(shape)
+        tensors=torch.ones(shape)
     else:
-        return torch.zeros(shape)+value
+        tensors=torch.zeros(shape)+value
+    return tensors.to(torch.float32)
